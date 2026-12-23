@@ -19,307 +19,225 @@
       --danger: #ef4444;
       --radius: 14px;
     }
-
     * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif; background: var(--bg); color: var(--text); min-height: 100vh; padding: 20px; line-height: 1.45; }
+    .app { max-width: 1200px; margin: 0 auto; }
 
-    body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
-      background: var(--bg);
-      color: var(--text);
-      min-height: 100vh;
-      padding: 20px;
-      line-height: 1.45;
-    }
-
-    .app {
-      max-width: 1200px;
-      margin: 0 auto;
-    }
-
-    /* Header & Tabs */
-    .topbar {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 16px;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-top: 3px solid var(--accent);
-      border-radius: var(--radius);
-      padding: 14px 20px;
-      margin-bottom: 20px;
-    }
-
-    .brand {
-      font-weight: 800;
-      font-size: 1.15rem;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-    }
+    .topbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; background: var(--surface); border: 1px solid var(--border); border-top: 3px solid var(--accent); border-radius: var(--radius); padding: 14px 20px; margin-bottom: 20px; }
+    .brand { font-weight: 800; font-size: 1.15rem; letter-spacing: 0.08em; text-transform: uppercase; }
     .brand span { color: var(--accent); }
-
-    .tabs {
-      display: flex;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-
-    .tab-btn {
-      background: transparent;
-      color: var(--muted);
-      border: 1px solid transparent;
-      padding: 8px 16px;
-      border-radius: 10px;
-      font-weight: 600;
-      font-size: 0.92rem;
-      cursor: pointer;
-      transition: 0.15s;
-    }
+    .tabs { display: flex; gap: 8px; flex-wrap: wrap; }
+    .tab-btn { background: transparent; color: var(--muted); border: 1px solid transparent; padding: 8px 16px; border-radius: 10px; font-weight: 600; font-size: 0.92rem; cursor: pointer; transition: 0.15s; }
     .tab-btn:hover { color: var(--text); background: var(--surface-2); }
-    .tab-btn.active {
-      background: var(--accent);
-      color: #fff;
-    }
-
+    .tab-btn.active { background: var(--accent); color: #fff; }
     .tab-panel { display: none; }
     .tab-panel.active { display: block; }
 
-    /* Cards & Layout */
-    .grid-tracker {
-      display: grid;
-      grid-template-columns: 380px 1fr;
-      gap: 20px;
-    }
-    @media (max-width: 900px) {
-      .grid-tracker { grid-template-columns: 1fr; }
-    }
+    .grid-tracker { display: grid; grid-template-columns: 380px 1fr; gap: 20px; }
+    @media (max-width: 900px) { .grid-tracker { grid-template-columns: 1fr; } }
+    .card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 20px; margin-bottom: 20px; }
+    .card-title { font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); margin-bottom: 14px; display: flex; align-items: center; justify-content: space-between; }
 
-    .card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 20px;
-      margin-bottom: 20px;
-    }
-
-    .card-title {
-      font-size: 0.85rem;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      color: var(--muted);
-      margin-bottom: 14px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-    }
-
-    /* Buttons & Inputs */
-    button {
-      font-family: inherit;
-      cursor: pointer;
-    }
-    .btn {
-      background: var(--surface-2);
-      color: var(--text);
-      border: 1px solid var(--border);
-      padding: 9px 14px;
-      border-radius: 10px;
-      font-weight: 600;
-      font-size: 0.9rem;
-      transition: 0.15s;
-    }
+    button { font-family: inherit; cursor: pointer; }
+    .btn { background: var(--surface-2); color: var(--text); border: 1px solid var(--border); padding: 9px 14px; border-radius: 10px; font-weight: 600; font-size: 0.9rem; transition: 0.15s; }
     .btn:hover { border-color: var(--accent); }
-    .btn-primary {
-      background: var(--accent);
-      border-color: var(--accent);
-      color: #fff;
-    }
+    .btn-primary { background: var(--accent); border-color: var(--accent); color: #fff; }
     .btn-primary:hover { background: var(--accent-hover); }
-    .btn-success {
-      background: rgba(34, 197, 94, 0.15);
-      border-color: var(--success);
-      color: #4ade80;
-    }
-    .btn-danger {
-      background: rgba(239, 68, 68, 0.12);
-      border-color: rgba(239, 68, 68, 0.4);
-      color: #f87171;
-    }
+    .btn-success { background: rgba(34, 197, 94, 0.15); border-color: var(--success); color: #4ade80; }
+    .btn-danger { background: rgba(239, 68, 68, 0.12); border-color: rgba(239, 68, 68, 0.4); color: #f87171; }
     .btn-sm { padding: 6px 10px; font-size: 0.82rem; border-radius: 8px; }
-
-    input, select {
-      background: var(--bg);
-      color: var(--text);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 10px 12px;
-      font-size: 0.92rem;
-      outline: none;
-      width: 100%;
-    }
+    input, select { background: var(--bg); color: var(--text); border: 1px solid var(--border); border-radius: 10px; padding: 10px 12px; font-size: 0.92rem; outline: none; width: 100%; }
     input:focus, select:focus { border-color: var(--accent); }
 
-    /* Timer */
-    .timer-display {
-      font-size: 3rem;
-      font-weight: 800;
-      font-variant-numeric: tabular-nums;
-      text-align: center;
-      letter-spacing: 0.04em;
-      margin: 10px 0 6px;
-    }
-    .timer-task {
-      text-align: center;
-      color: var(--accent);
-      font-size: 0.92rem;
-      min-height: 20px;
-      margin-bottom: 16px;
-      font-weight: 600;
-    }
-    .timer-controls {
-      display: flex;
-      gap: 10px;
-      justify-content: center;
-    }
+    .timer-display { font-size: 3rem; font-weight: 800; font-variant-numeric: tabular-nums; text-align: center; letter-spacing: 0.04em; margin: 10px 0 6px; }
+    .timer-task { text-align: center; color: var(--accent); font-size: 0.92rem; min-height: 20px; margin-bottom: 16px; font-weight: 600; }
+    .timer-controls { display: flex; gap: 10px; }
     .timer-controls .btn { flex: 1; padding: 11px; }
 
-    /* Tasks */
-    .task-form {
-      display: flex;
-      gap: 8px;
-      margin-bottom: 14px;
-    }
-    .task-list {
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-      max-height: 420px;
-      overflow-y: auto;
-    }
-    .task-item {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      background: var(--surface-2);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 10px 12px;
-      transition: 0.15s;
-    }
-    .task-item.selected {
-      border-color: var(--accent);
-      background: var(--accent-soft);
-    }
-    .task-item.done .task-text {
-      text-decoration: line-through;
-      color: var(--muted);
-    }
-    .task-text {
-      flex: 1;
-      cursor: pointer;
-      font-size: 0.94rem;
-      word-break: break-word;
-    }
-    .task-time {
-      font-size: 0.78rem;
-      color: var(--muted);
-      font-variant-numeric: tabular-nums;
-      white-space: nowrap;
-    }
+    .task-form { display: flex; gap: 8px; margin-bottom: 14px; }
+    .task-list { display: flex; flex-direction: column; gap: 8px; max-height: 420px; overflow-y: auto; }
+    .task-item { display: flex; align-items: center; gap: 10px; background: var(--surface-2); border: 1px solid var(--border); border-radius: 10px; padding: 10px 12px; transition: 0.15s; }
+    .task-item.selected { border-color: var(--accent); background: var(--accent-soft); }
+    .task-item.done .task-text { text-decoration: line-through; color: var(--muted); }
+    .task-text { flex: 1; cursor: pointer; font-size: 0.94rem; word-break: break-word; }
+    .task-time { font-size: 0.78rem; color: var(--muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
 
-    /* Calendar */
-    .cal-header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      margin-bottom: 14px;
-    }
+    .cal-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 14px; }
     .cal-month { font-size: 1.1rem; font-weight: 700; text-transform: capitalize; }
-    .cal-weekdays, .cal-grid {
-      display: grid;
-      grid-template-columns: repeat(7, 1fr);
-      gap: 6px;
-    }
-    .cal-weekdays div {
-      text-align: center;
-      font-size: 0.75rem;
-      color: var(--muted);
-      padding-bottom: 6px;
-      font-weight: 700;
-    }
-    .cal-day {
-      background: var(--surface-2);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      min-height: 70px;
-      padding: 8px;
-      cursor: pointer;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      transition: 0.15s;
-    }
+    .cal-weekdays, .cal-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; }
+    .cal-weekdays div { text-align: center; font-size: 0.75rem; color: var(--muted); padding-bottom: 6px; font-weight: 700; }
+    .cal-day { background: var(--surface-2); border: 1px solid var(--border); border-radius: 10px; min-height: 70px; padding: 8px; cursor: pointer; display: flex; flex-direction: column; justify-content: space-between; transition: 0.15s; }
     .cal-day:hover { border-color: var(--accent); }
     .cal-day.empty { background: transparent; border-color: transparent; cursor: default; }
     .cal-day.today { border-color: #fff; }
     .cal-day.selected { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); }
     .cal-day.has-work { background: var(--accent-soft); border-color: rgba(255, 94, 0, 0.55); }
     .cal-num { font-size: 0.85rem; font-weight: 700; }
-    .cal-dur {
-      font-size: 0.72rem;
-      color: var(--accent);
-      font-weight: 700;
-      font-variant-numeric: tabular-nums;
-    }
+    .cal-dur { font-size: 0.72rem; color: var(--accent); font-weight: 700; font-variant-numeric: tabular-nums; }
 
-    /* Log */
-    .session-item {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 10px;
-      padding: 10px 12px;
-      background: var(--surface-2);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      margin-bottom: 8px;
-      font-size: 0.9rem;
-    }
+    .session-item { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 10px 12px; background: var(--surface-2); border: 1px solid var(--border); border-radius: 10px; margin-bottom: 8px; font-size: 0.9rem; }
     .session-meta { color: var(--muted); font-size: 0.78rem; }
 
-    /* Finance */
-    .stats-row {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
-      gap: 14px;
-      margin-bottom: 20px;
-    }
-    .stat-box {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 16px 18px;
-    }
+    .stats-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 14px; margin-bottom: 20px; }
+    .stat-box { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 16px 18px; }
     .stat-label { font-size: 0.8rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.06em; }
     .stat-value { font-size: 1.6rem; font-weight: 800; margin-top: 4px; font-variant-numeric: tabular-nums; }
     .stat-value.accent { color: var(--accent); }
 
-    .goal-form {
-      display: grid;
-      grid-template-columns: 2fr 2fr 1fr 1fr auto;
-      gap: 10px;
-      align-items: end;
-    }
-    @media (max-width: 900px) {
-      .goal-form { grid-template-columns: 1fr; }
-    }
-    .field label {
-      display: block;
-      font-size: 0.75rem;
-      color: var(--muted);
-      margin-bottom: 4px;
-    }
+    .goal-form { display: grid; grid-template-columns: 2fr 2fr 1fr 1fr auto; gap: 10px; align-items: end; }
+    @media (max-width: 900px) { .goal-form { grid-template-columns: 1fr; } }
+    .field label { display: block; font-size: 0.75rem; color: var(--muted); margin-bottom: 4px; }
+    .goals-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(310px, 1fr)); gap: 14px; }
+    .goal-card { background: var(--surface-2); border: 1px solid var(--border); border-radius: var(--radius); padding: 16px; display: flex; flex-direction: column; gap: 10px; }
+    .goal-card a { color: var(--accent); font-size: 0.85rem; text-decoration: none; }
+    .goal-card a:hover { text-decoration: underline; }
+    .progress-bar { width: 100%; height: 10px; background: var(--bg); border-radius: 999px; overflow: hidden; border: 1px solid var(--border); }
+    .progress-fill { height: 100%; background: var(--accent); transition: width 0.25s; }
+    .goal-actions { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 4px; }
 
-    .goals-grid {
-      display: grid;
+    .counters-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }
+    .counter-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 22px; text-align: center; }
+    .counter-num { font-size: 3.2rem; font-weight: 800; color: var(--accent); margin: 10px 0 16px; font-variant-numeric: tabular-nums; }
+    .counter-btns { display: flex; justify-content: center; gap: 12px; }
+    .counter-btns .btn { min-width: 72px; font-size: 1.05rem; }
+    .empty-msg { color: var(--muted); font-size: 0.9rem; padding: 8px 0; }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <div class="brand">TASK <span>//</span> TRACKER</div>
+      <nav class="tabs">
+        <button class="tab-btn active" data-tab="tracker" onclick="switchTab('tracker')">Трекер</button>
+        <button class="tab-btn" data-tab="finance" onclick="switchTab('finance')">Финансы</button>
+        <button class="tab-btn" data-tab="yearly" onclick="switchTab('yearly')">Итоги года</button>
+      </nav>
+    </header>
+
+    <main id="tab-tracker" class="tab-panel active">
+      <div class="grid-tracker">
+        <div>
+          <section class="card">
+            <div class="card-title">Секундомер</div>
+            <div id="timer-display" class="timer-display">00:00:00</div>
+            <div id="timer-task" class="timer-task">Выберите задачу ниже</div>
+            <div class="timer-controls">
+              <button class="btn btn-primary" onclick="startTimer()">▶ Старт</button>
+              <button class="btn" onclick="pauseTimer()">⏸ Пауза</button>
+              <button class="btn btn-danger" onclick="stopAndSaveTimer()">⏹ Стоп</button>
+            </div>
+          </section>
+          <section class="card">
+            <div class="card-title"><span>Задачи</span><span id="tasks-count" style="color:var(--accent)">0</span></div>
+            <form class="task-form" onsubmit="addTask(event)">
+              <input id="task-input" type="text" placeholder="Новая задача..." required />
+              <button class="btn btn-primary" type="submit">+</button>
+            </form>
+            <div id="task-list" class="task-list"></div>
+          </section>
+        </div>
+        <div>
+          <section class="card">
+            <div class="cal-header">
+              <button class="btn btn-sm" onclick="changeMonth(-1)">◀</button>
+              <div id="cal-month" class="cal-month"></div>
+              <button class="btn btn-sm" onclick="changeMonth(1)">▶</button>
+            </div>
+            <div class="cal-weekdays"><div>Пн</div><div>Вт</div><div>Ср</div><div>Чт</div><div>Пт</div><div>Сб</div><div>Вс</div></div>
+            <div id="cal-grid" class="cal-grid"></div>
+          </section>
+          <section class="card">
+            <div class="card-title"><span id="log-title">Сессии за выбранный день</span><span id="log-total" style="color:var(--accent)">00:00:00</span></div>
+            <div id="session-log"></div>
+          </section>
+        </div>
+      </div>
+    </main>
+
+    <main id="tab-finance" class="tab-panel">
+      <div class="stats-row">
+        <div class="stat-box"><div class="stat-label">Активных целей</div><div id="fin-count" class="stat-value">0</div></div>
+        <div class="stat-box"><div class="stat-label">Отложено на цели</div><div id="fin-saved" class="stat-value accent">0 ₽</div></div>
+        <div class="stat-box"><div class="stat-label">Осталось накопить</div><div id="fin-left" class="stat-value">0 ₽</div></div>
+      </div>
+      <section class="card">
+        <div class="card-title">Добавить цель покупки</div>
+        <form class="goal-form" onsubmit="addGoal(event)">
+          <div class="field"><label>Название товара</label><input id="goal-name" type="text" placeholder="Например, Монитор 27" required /></div>
+          <div class="field"><label>Ссылка (необязательно)</label><input id="goal-url" type="url" placeholder="https://..." /></div>
+          <div class="field"><label>Стоимость (₽)</label><input id="goal-price" type="number" min="1" step="1" placeholder="30000" required /></div>
+          <div class="field"><label>Уже отложено (₽)</label><input id="goal-saved" type="number" min="0" step="1" value="0" required /></div>
+          <button class="btn btn-primary" type="submit">Добавить</button>
+        </form>
+      </section>
+      <section class="card"><div class="card-title">Текущие цели</div><div id="goals-grid" class="goals-grid"></div></section>
+      <section class="card"><div class="card-title">Купленные товары</div><div id="bought-list"></div></section>
+    </main>
+
+    <main id="tab-yearly" class="tab-panel">
+      <div class="card" style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;">
+        <div style="font-weight:700;font-size:1.1rem;">Статистика за год</div>
+        <div style="display:flex;align-items:center;gap:8px;">
+          <button class="btn btn-sm" onclick="changeYear(-1)">◀</button>
+          <span id="year-label" style="font-size:1.2rem;font-weight:800;color:var(--accent);min-width:60px;text-align:center;">2026</span>
+          <button class="btn btn-sm" onclick="changeYear(1)">▶</button>
+        </div>
+      </div>
+      <div class="stats-row">
+        <div class="stat-box"><div class="stat-label">Всего времени работы</div><div id="yr-time" class="stat-value accent">0 ч 0 мин</div></div>
+        <div class="stat-box"><div class="stat-label">Рабочих сессий</div><div id="yr-sessions" class="stat-value">0</div></div>
+        <div class="stat-box"><div class="stat-label">Куплено товаров</div><div id="yr-bought-count" class="stat-value">0</div></div>
+        <div class="stat-box"><div class="stat-label">Сумма покупок</div><div id="yr-bought-sum" class="stat-value accent">0 ₽</div></div>
+      </div>
+      <div class="counters-grid">
+        <div class="counter-card">
+          <div class="stat-label">Прочитанные книги</div>
+          <div id="yr-books" class="counter-num">0</div>
+          <div class="counter-btns">
+            <button class="btn" onclick="updateCounter('books', -1)">-1</button>
+            <button class="btn btn-primary" onclick="updateCounter('books', 1)">+1</button>
+          </div>
+        </div>
+        <div class="counter-card">
+          <div class="stat-label">Походы в зал</div>
+          <div id="yr-gym" class="counter-num">0</div>
+          <div class="counter-btns">
+            <button class="btn" onclick="updateCounter('gym', -1)">-1</button>
+            <button class="btn btn-primary" onclick="updateCounter('gym', 1)">+1</button>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script>
+    const STORAGE_KEY = 'asiimov_tracker_v1';
+    let state = {
+      activeTab: 'tracker',
+      tasks: [],
+      selectedTaskId: null,
+      sessions: [],
+      goals: [],
+      bought: [],
+      yearlyCounters: {},
+      timer: { running: false, startedAt: null, elapsedMs: 0, taskId: null }
+    };
+    let currentMonth = new Date();
+    currentMonth.setDate(1);
+    let selectedDate = toDateStr(new Date());
+    let selectedYear = new Date().getFullYear();
+    let timerInterval = null;
+
+    function toDateStr(d) {
+      return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+    }
+    function formatHMS(totalSec) {
+      totalSec = Math.max(0, Math.floor(totalSec));
+      const h = Math.floor(totalSec / 3600);
+      const m = Math.floor((totalSec % 3600) / 60);
+      const s = totalSec % 60;
+      return `${String(h).padStart(2, '0')}:${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+    }
+    function formatShortDur(totalSec) {
+      const h = Math.floor(totalSec / 3600);
+      const m = Math.floor((total
